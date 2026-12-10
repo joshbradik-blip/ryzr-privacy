@@ -6,7 +6,7 @@
   // permits reading active products. No service-role key or Stripe is needed.
   var CATALOG_URL = "https://fuyzcssdryngvxmmjkvn.supabase.co/rest/v1/gear_products";
   var PUBLISHABLE_KEY = "sb_publishable_zfWm_GgKAH8NU4EyTr_vtQ_d03zJzFn";
-  var ASSOCIATE_TAG = "bradikshop-20";
+  var ASSOCIATE_TAG = "valenversary-20";
   // Original illustrative artwork; positions in a 3-column, 4-row atlas.
   // Map by ASIN so changing the catalog order cannot mismatch an illustration.
   var ILLUSTRATIONS = {
