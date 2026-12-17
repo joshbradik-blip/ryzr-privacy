@@ -113,6 +113,12 @@
        Using it also fixes the ct token: the old inline code appended "?ct=" to
        a URL that already carried "?ppid=", so Apple saw one malformed ppid and
        no campaign at all. -->
+  <!-- Funnel tracking, as on index.html. Loaded first: store-attribution.js
+       reads the attribution this persists, and the redirect below needs both.
+       Not deferred — the inline script runs during parse and uses them. -->
+  <script src="/ryzr-web.js"
+    data-supabase-url="https://fuyzcssdryngvxmmjkvn.supabase.co"
+    data-supabase-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1eXpjc3NkcnluZ3Z4bW1qa3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5MDI2NjEsImV4cCI6MjA5MjQ3ODY2MX0.AaRxwuC0Mr2FKj-7HbUO3WBCAduR3qQzPN0WM4r_eVQ"></script>
   <script src="/store-attribution.js"></script>
   <script>
     (function () {
@@ -138,13 +144,23 @@
         wrap.insertBefore(el, other);
       }
 
+      // The redirect below is not a click, so ryzr-web.js's click listener
+      // never sees it. Record the step explicitly, or /get reads as a total
+      // drop-off: landings with no store clicks. keepalive on the request
+      // lets it finish as the page navigates away.
+      function leaving(cta) {
+        try { if (window.RyzrWeb) window.RyzrWeb.track('store_click', cta); } catch (e) {}
+      }
+
       if (isIOS) {
         promote(ios, android);
         hint.textContent = 'Taking you to the App Store…';
+        leaving('get_redirect_ios');
         window.location.replace(ios.href);
       } else if (isAndroid) {
         promote(android, ios);
         hint.textContent = 'Taking you to Google Play…';
+        leaving('get_redirect_android');
         window.location.replace(android.href);
       } else {
         // Desktop / unknown: no redirect — there is no app to open.
