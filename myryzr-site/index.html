@@ -53,6 +53,24 @@
   }
   .body-copy { color: var(--ryzr-text-2); font-size: 17px; line-height: 1.6; margin: 0; }
 
+  /* ---------- Lifetime memberships button (live count, see lifetime-slots.js) ---------- */
+  .lifetime-bar { padding: 14px 0; border-bottom: 1px solid var(--ryzr-line); text-align: center; }
+  .lifetime-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 54px; max-width: 100%; padding: 10px 26px;
+    background: var(--ryzr-green); color: var(--ryzr-on-green);
+    font-size: 17px; font-weight: 800; line-height: 1.2;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    transition: background-color .18s ease;
+  }
+  .lifetime-btn strong { font-family: var(--ryzr-font-display); font-size: 26px; font-weight: 400; line-height: 1; }
+  .lifetime-btn svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.2; }
+  .lifetime-btn:hover { background: var(--ryzr-green-hi); }
+  .lifetime-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--ryzr-on-green); }
+  @media (max-width: 560px) {
+    .lifetime-btn { width: 100%; padding: 10px 16px; gap: 10px; font-size: 15px; }
+  }
+
   /* ---------- Top bar: logo + store links ---------- */
   .topbar { padding: 22px 0; border-bottom: 1px solid var(--ryzr-line); }
   .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
@@ -302,6 +320,17 @@
 </style>
 </head>
 <body>
+
+<!-- Lifetime memberships: number filled in live by lifetime-slots.js -->
+<div class="lifetime-bar" data-lifetime="available">
+  <div class="wrap">
+    <a class="lifetime-btn" href="lifetime.html" data-ryzr-cta="lifetime_button">
+      <strong data-lifetime-count hidden></strong>
+      <span data-lifetime-label>Lifetime memberships available</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+    </a>
+  </div>
+</div>
 
 <!-- Top bar: logo + store links -->
 <header class="topbar">
@@ -557,5 +586,9 @@
 <!-- Carries utm_* into the store links above. After ryzr-web.js: it reads the
      attribution that script persisted for the session. -->
 <script src="/store-attribution.js" defer></script>
+<!-- Live count for the lifetime memberships button at the top. -->
+<script src="/lifetime-slots.js" defer
+  data-supabase-url="https://fuyzcssdryngvxmmjkvn.supabase.co"
+  data-supabase-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1eXpjc3NkcnluZ3Z4bW1qa3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5MDI2NjEsImV4cCI6MjA5MjQ3ODY2MX0.AaRxwuC0Mr2FKj-7HbUO3WBCAduR3qQzPN0WM4r_eVQ"></script>
 </body>
 </html>

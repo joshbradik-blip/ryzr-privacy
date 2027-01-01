@@ -9,6 +9,11 @@
   --ryzr-warn:         #FFB800;
   --ryzr-info:         #4B9EFF;
 
+  /* Lifetime membership button */
+  --ryzr-green:        #22C55E;
+  --ryzr-green-hi:     #3FDB79;
+  --ryzr-on-green:     #04210F;
+
   /* Surfaces & text steps from the app's design system, for the app-mockup
      cards and pricing/feature panels on the marketing pages. */
   --ryzr-surface:      #1A1A1A;
