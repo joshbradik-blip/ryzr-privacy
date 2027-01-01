@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RYZR Lifetime Membership — Choose your app store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="Get a RYZR lifetime membership: everything in Premium for one $49.99 payment, limited to 100 members. Choose the App Store or Google Play." />
+<meta name="theme-color" content="#050505" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Black&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ryzr-tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column;
+    background: var(--ryzr-ink); color: #fff;
+    font-family: var(--ryzr-font-body); font-size: 17px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  header { padding: 22px 20px; border-bottom: 1px solid var(--ryzr-line); }
+  header .row { display: flex; justify-content: space-between; align-items: center; gap: 20px; max-width: 1040px; margin: 0 auto; }
+  .brand-logo { width: 160px; height: 32px; }
+  .back { color: var(--ryzr-text-2); font-size: 15px; font-weight: 600; padding: 10px 0; }
+  .back:hover { color: #fff; }
+  a:focus-visible { outline: 2px solid var(--ryzr-green); outline-offset: 4px; }
+
+  main { flex: 1; width: 100%; max-width: 600px; margin: 0 auto; padding: 48px 20px 56px; text-align: center; }
+  .count { margin: 0 0 20px; color: var(--ryzr-green); font-weight: 700; }
+  .count strong { display: block; font-family: var(--ryzr-font-display); font-size: clamp(72px, 20vw, 112px); font-weight: 400; line-height: 1; }
+  h1 { margin: 0; font-family: var(--ryzr-font-display); font-size: clamp(30px, 7vw, 42px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+  .lead { margin: 16px auto 0; max-width: 460px; color: var(--ryzr-text-2); text-wrap: pretty; }
+  .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 32px 0 0; text-align: left; }
+  .store-btn {
+    display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 14px;
+    min-height: 84px; padding: 16px 20px;
+    background: #111; border: 1px solid rgba(255,255,255,0.18);
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    transition: border-color .18s ease, background-color .18s ease;
+  }
+  .store-btn:hover { border-color: var(--ryzr-green); background: #0d1a12; }
+  .store-btn:focus-visible { outline: none; border-color: var(--ryzr-green); box-shadow: inset 0 0 0 2px #fff; }
+  .store-copy { display: flex; flex-direction: column; gap: 4px; }
+  .store-eyebrow { color: #bdbdbd; font-size: 12px; line-height: 1.2; }
+  .store-platform { font-size: 19px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+  .platform-icon { width: 30px; height: 30px; fill: currentColor; }
+  .store-arrow { width: 16px; height: 16px; fill: none; stroke: var(--ryzr-green); stroke-width: 1.8; }
+  .note { margin: 24px auto 0; max-width: 460px; color: var(--ryzr-text-2); font-size: 15px; }
+  footer { padding: 22px 20px; border-top: 1px solid var(--ryzr-line); text-align: center; color: var(--ryzr-text-2); font-size: 14px; }
+  footer a { display: inline-block; padding: 6px 10px; }
+  footer a:hover { color: #fff; }
+  @media (max-width: 560px) {
+    main { padding-top: 32px; }
+    .stores { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <a href="/"><img class="brand-logo" src="assets/ryzr-wordmark.svg" width="160" height="32" alt="RYZR home" /></a>
+    <a class="back" href="/">← Back</a>
+  </div>
+</header>
+
+<!-- No auto-redirect here (unlike get.html): the visitor picks their store. -->
+<main>
+  <div data-lifetime="available">
+    <p class="count"><strong data-lifetime-count hidden></strong><span data-lifetime-label>Lifetime memberships available</span></p>
+    <h1>Choose your app store</h1>
+    <p class="lead">Everything in Premium for one $49.99 payment. Limited to 100 members.</p>
+  </div>
+  <div data-lifetime="soldout" hidden>
+    <h1>Lifetime memberships are sold out</h1>
+    <p class="lead">You can still download RYZR free and upgrade to Premium monthly or yearly.</p>
+  </div>
+
+  <div class="stores">
+    <a class="store-btn" data-store="ios" href="https://apps.apple.com/us/app/ryzr-personal-trainer/id6767086947?ppid=3daf2029-c9f9-431c-a660-a69def7b1a4f">
+      <svg class="platform-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17.05 12.04c-.02-2.05 1.68-3.03 1.75-3.08-.95-1.4-2.44-1.59-2.97-1.61-1.26-.13-2.47.74-3.11.74-.64 0-1.63-.72-2.69-.7-1.38.02-2.66.8-3.37 2.04-1.44 2.49-.37 6.17 1.03 8.19.68.99 1.49 2.1 2.55 2.06 1.03-.04 1.42-.66 2.66-.66 1.24 0 1.59.66 2.68.64 1.11-.02 1.81-1 2.49-1.99.78-1.14 1.1-2.25 1.12-2.31-.02-.01-2.15-.82-2.17-3.25zM15.1 6.13c.56-.68.94-1.63.84-2.58-.81.03-1.79.54-2.37 1.22-.52.6-.98 1.56-.86 2.48.9.07 1.83-.46 2.39-1.12z"/></svg>
+      <span class="store-copy"><span class="store-eyebrow">Download on the</span><span class="store-platform">App Store</span></span>
+      <svg class="store-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10" /></svg>
+    </a>
+    <a class="store-btn" data-store="android" href="https://play.google.com/store/apps/details?id=com.ryzr.app&amp;pcampaignid=web_share">
+      <svg class="platform-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3.6 2.4c-.2.3-.3.7-.3 1.2v16.8c0 .5.1.9.3 1.2l9.1-9.6L3.6 2.4zm10.1 8.4l2.6-2.7-9-5.1c-.4-.2-.8-.2-1.1-.1l7.5 7.9zm0 1.4l-7.5 7.9c.3.1.7.1 1.1-.1l9-5.1-2.6-2.7zm5-2.6l-2.1 1.2 2.4 2.5c.6-.4 1-1 1-1.7s-.4-1.3-1.3-2z"/></svg>
+      <span class="store-copy"><span class="store-eyebrow">Get it on</span><span class="store-platform">Google Play</span></span>
+      <svg class="store-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10" /></svg>
+    </a>
+  </div>
+
+  <p class="note" data-lifetime="available">Download RYZR free, then buy your lifetime membership inside the app.</p>
+</main>
+
+<footer>
+  <a href="privacy-policy.html">Privacy</a>
+  <a href="terms-of-service.html">Terms</a>
+  <a href="support.html">Support</a>
+</footer>
+
+<!-- Funnel tracking and store attribution, as on index.html. -->
+<script src="/ryzr-web.js" defer
+  data-supabase-url="https://fuyzcssdryngvxmmjkvn.supabase.co"
+  data-supabase-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1eXpjc3NkcnluZ3Z4bW1qa3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5MDI2NjEsImV4cCI6MjA5MjQ3ODY2MX0.AaRxwuC0Mr2FKj-7HbUO3WBCAduR3qQzPN0WM4r_eVQ"></script>
+<script src="/store-attribution.js" defer></script>
+<script src="/lifetime-slots.js" defer
+  data-supabase-url="https://fuyzcssdryngvxmmjkvn.supabase.co"
+  data-supabase-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1eXpjc3NkcnluZ3Z4bW1qa3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY5MDI2NjEsImV4cCI6MjA5MjQ3ODY2MX0.AaRxwuC0Mr2FKj-7HbUO3WBCAduR3qQzPN0WM4r_eVQ"></script>
+</body>
+</html>
