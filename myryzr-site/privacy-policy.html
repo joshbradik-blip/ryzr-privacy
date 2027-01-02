@@ -16,7 +16,7 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<span class="updated">Last updated: December 19, 2026</span>
+<span class="updated">Last updated: January 1, 2027</span>
 
 <p>RYZR ("we", "our", or "us") is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your data.</p>
 
@@ -27,7 +27,7 @@
   <li><strong>Profile and fitness data:</strong> Age, sex, height, weight, fitness level, injuries, training goals, available equipment, and workout schedule you provide during onboarding.</li>
   <li><strong>Workout data:</strong> Exercises performed, sets, reps, weights, form scores, and session history.</li>
   <li><strong>Health data (with your permission):</strong> If you choose to connect Apple Health (iOS) or Health Connect (Android), RYZR reads activity, body, heart, and sleep data such as steps, heart rate variability, and sleep. This access is read-only, is granted by you through the system permission prompt, and can be revoked at any time. The full list and how we use it are in the "Apple Health &amp; Health Connect" section below.</li>
-  <li><strong>Form Coach measurements:</strong> Form Coach analyzes your camera feed on your device. After each set, a short text summary of what it measured (such as rep count, depth, and tempo) is sent to Anthropic's Claude AI to write a coaching tip. See "Camera and Microphone" below.</li>
+  <li><strong>Form Coach videos:</strong> If you use Form Coach, the short workout clip you record or choose is uploaded to our server to be analyzed, and our copy is deleted once processing finishes. A short text summary of what it measured (such as rep count, depth, and tempo) is sent to Anthropic's Claude AI to write a coaching tip. See "Camera and Microphone" below.</li>
   <li><strong>Photos you choose to share:</strong> If you attach a photo in the AI coach chat, or log a meal from a photo, that photo is sent to Anthropic's Claude AI to answer your question or estimate the meal's nutrition. We do not store these photos.</li>
   <li><strong>Messages to the AI coach:</strong> What you type or say to the AI coach is sent to Anthropic's Claude AI to write a reply, together with the context it needs, such as your profile, recent workouts, and recovery summary. We do not store your coach chat history on our servers.</li>
   <li><strong>Emails you send us:</strong> If you reply to one of our emails or write to us, we receive your email address and whatever you write, including any feedback or testimonial you choose to share.</li>
@@ -50,7 +50,9 @@
 </ul>
 
 <h2>3. Camera and Microphone</h2>
-<p><strong>Camera.</strong> Form Coach tracks your body position and counts reps by analyzing your camera feed on your device. Video is never recorded or uploaded. After each set, Form Coach sends a short text summary of its measurements (for example rep count, depth, tempo, and which form issues it noticed), with no images, to Anthropic's Claude AI to write a coaching tip. Older versions of the app that cannot track your body on the device instead send a still image from the camera every few seconds to Anthropic for analysis while Form Coach is running. RYZR does not store these images, and Anthropic processes them only to return the feedback.</p>
+<p><strong>Form Coach videos.</strong> Form Coach reviews a short video (2 to 20 seconds) of your set that you record in the app or choose from your device. Nothing is uploaded until you tap to submit it. The clip is then sent over an encrypted connection to our review server, hosted by Railway, where software measures your body position and movement. Our copy of the clip is deleted as soon as processing finishes. We do not keep it, share it, use it for advertising, or use it to identify you. Clips recorded in Form Coach have no sound; if you choose an existing video that has sound, we do not analyze the sound.</p>
+<p>After analyzing the clip, our server sends a short text summary of the measurements (for example the exercise, rep count, depth, tempo, and which form issues it noticed), with no video or images, to Anthropic's Claude AI to write a coaching tip. If the clip can't be measured, you are asked to retake it and nothing is sent to Anthropic.</p>
+<p><strong>Older versions of the app.</strong> Earlier versions of Form Coach analyze your live camera feed on your device instead, without uploading video, and send the same kind of text summary to Anthropic. The oldest versions, which cannot track your body on the device, send a still image from the camera every few seconds to Anthropic for analysis while Form Coach is running. RYZR does not store these images, and Anthropic processes them only to return the feedback.</p>
 <p><strong>Microphone.</strong> The microphone is used only when you talk to the AI coach. Your speech is turned into text by your device's built-in speech recognition (provided by Apple or Google), and only the resulting text is sent to the AI coach as your message.</p>
 
 <h2>4. Apple Health &amp; Health Connect</h2>
@@ -74,6 +76,7 @@
   <li><strong>Supabase</strong> — user authentication and data storage (<a href="https://supabase.com/privacy">supabase.com/privacy</a>)</li>
   <li><strong>Resend</strong> — sending our emails to you; it receives your email address, and your first name if you gave one (<a href="https://resend.com/legal/privacy-policy">resend.com/legal/privacy-policy</a>)</li>
   <li><strong>Anthropic (Claude AI)</strong> — AI workout plans, the AI coach chat, form coaching tips, and meal photo analysis (<a href="https://www.anthropic.com/privacy">anthropic.com/privacy</a>)</li>
+  <li><strong>Railway</strong> — hosting the server that analyzes Form Coach videos (<a href="https://railway.com/legal/privacy">railway.com/legal/privacy</a>)</li>
   <li><strong>RevenueCat</strong> — subscription management (<a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>)</li>
   <li><strong>Google AdMob</strong> — ads in the free version of the app (<a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a>)</li>
   <li><strong>Meta (Facebook/Instagram) SDK</strong> — measuring our advertising campaigns (<a href="https://www.facebook.com/privacy/policy">facebook.com/privacy/policy</a>)</li>
